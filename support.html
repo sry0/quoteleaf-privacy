@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="报价簿 QuoteLeaf 中英文技术支持，包含购买恢复、PDF 导出、本地数据、Logo 和问题反馈。">
+  <meta name="theme-color" content="#f0fff0">
+  <title>技术支持 · 报价簿 QuoteLeaf</title>
+  <!-- 发布前请全局替换：joefoo和 joefoo@126.com -->
+  <style>
+    :root {
+      --p-honeydew: oklch(97.5% 0.025 135);
+      --p-sage: oklch(90.5% 0.025 140);
+      --p-charcoal: oklch(32% 0.015 145);
+      --p-charcoal-soft: oklch(43% 0.015 145);
+      --p-leaf: oklch(48% 0.09 145);
+      --p-paper: oklch(99% 0.008 135);
+      --surface: var(--p-honeydew);
+      --surface-raised: var(--p-paper);
+      --surface-hover: var(--p-sage);
+      --text: var(--p-charcoal);
+      --text-secondary: var(--p-charcoal-soft);
+      --accent: var(--p-leaf);
+      --line: color-mix(in oklch, var(--p-charcoal) 22%, transparent);
+      --content-gap: clamp(24px, 3vw, 44px);
+      --page-gutter: clamp(20px, 3vw, 48px);
+      --focus-ring: 3px solid var(--accent);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--surface);
+      color: var(--text);
+      font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:active { opacity: 0.72; }
+    :focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: 2px; }
+    ::selection { background: var(--surface-hover); color: var(--text); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in oklch, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .grid {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--page-gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--content-gap);
+    }
+    .topbar-inner { align-items: center; min-height: 72px; }
+    .brand {
+      grid-column: 1 / span 5;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      width: fit-content;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { font-weight: 500; color: var(--text-secondary); }
+    .page-nav { grid-column: 7 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+    .page-nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background-color 160ms ease-out;
+    }
+    .page-nav a:hover { background: var(--surface-hover); }
+    .hero { padding-block: clamp(56px, 9vw, 128px) clamp(48px, 7vw, 88px); }
+    .hero-title { grid-column: 1 / span 7; }
+    .hero-meta { grid-column: 9 / -1; align-self: end; max-width: 46ch; }
+    .product-mark {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-size: clamp(15px, 1.4vw, 19px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 0;
+      max-width: 12ch;
+      font-size: clamp(40px, 6.2vw, 88px);
+      font-weight: 650;
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+    .updated { margin-bottom: 16px; font-size: 14px; font-weight: 650; }
+    .hero-meta p { color: var(--text-secondary); }
+    .mail-button {
+      min-height: 48px;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      background: var(--text);
+      color: var(--surface);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: transform 160ms ease-out, opacity 160ms ease-out;
+    }
+    .mail-button:hover { text-decoration: none; opacity: 0.88; transform: translateY(-1px); }
+    .mail-button:active { transform: translateY(0); }
+    .document { padding-bottom: 96px; }
+    .language { min-width: 0; }
+    .language.zh { grid-column: 1 / span 6; }
+    .language.en { grid-column: 7 / -1; }
+    .language-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--text);
+    }
+    .language-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(26px, 2.4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .language-heading span { color: var(--text-secondary); font-size: 13px; }
+    .language h3 {
+      margin: 40px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 19px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .language h4 { margin: 24px 0 8px; font-size: 17px; line-height: 1.5; }
+    .language p, .language li { max-width: 68ch; }
+    .language p { margin-bottom: 16px; }
+    .language ul, .language ol { margin: 0 0 20px; padding-left: 1.25em; }
+    .language li { margin-bottom: 8px; padding-left: 4px; }
+    .language li::marker { color: var(--accent); }
+    .lead { font-size: 19px; line-height: 1.65; }
+    .summary { margin: 28px 0 8px; padding: 20px 0; border-block: 1px solid var(--line); }
+    .summary strong { display: block; margin-bottom: 8px; }
+    .summary p { margin-bottom: 0; color: var(--text-secondary); }
+    .contact { overflow-wrap: anywhere; font-weight: 650; }
+    .placeholder { background: var(--surface-hover); padding-inline: 3px; }
+    .checklist { list-style: none; padding-left: 0 !important; }
+    .checklist li { padding-left: 0; }
+    .checklist li::marker { content: none; }
+    .footer { border-top: 1px solid var(--text); padding-block: 28px 48px; }
+    .footer-inner { align-items: start; }
+    .footer p { grid-column: 1 / span 7; margin-bottom: 0; font-size: 14px; color: var(--text-secondary); }
+    .footer a { grid-column: 11 / -1; justify-self: end; min-height: 44px; font-size: 14px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .brand { grid-column: 1 / span 3; }
+      .page-nav { grid-column: 4 / -1; }
+      .hero-title { grid-column: 1 / -1; }
+      .hero-meta { grid-column: 1 / -1; margin-top: 32px; max-width: 62ch; }
+      h1 { max-width: 14ch; }
+      .language.zh, .language.en { grid-column: 1 / -1; }
+      .language.en { margin-top: 72px; }
+      .footer p { grid-column: 1 / span 4; }
+      .footer a { grid-column: 5 / -1; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .topbar-inner { min-height: 64px; }
+      .brand { grid-column: 1 / span 2; gap: 6px; font-size: 15px; }
+      .brand span { display: none; }
+      .page-nav { grid-column: 3 / -1; gap: 0; }
+      .page-nav a { padding-inline: 8px; font-size: 13px; white-space: nowrap; }
+      .hero { padding-top: 48px; }
+      h1 { font-size: 42px; letter-spacing: -0.045em; }
+      .lead { font-size: 17px; }
+      .footer p { grid-column: 1 / -1; }
+      .footer a { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: oklch(25% 0.018 145);
+        --surface-raised: oklch(29% 0.018 145);
+        --surface-hover: oklch(35% 0.035 145);
+        --text: oklch(94% 0.02 135);
+        --text-secondary: oklch(82% 0.025 135);
+        --accent: oklch(78% 0.09 145);
+        --line: color-mix(in oklch, var(--text) 20%, transparent);
+      }
+      .topbar { background: color-mix(in oklch, var(--surface) 94%, transparent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media print {
+      :root { --surface: #fff; --text: #222; --text-secondary: #444; --line: #ccc; }
+      body { font-size: 11pt; }
+      .topbar, .footer a, .mail-button { display: none; }
+      .hero { padding-block: 24px; }
+      h1 { font-size: 34pt; }
+      .language.zh, .language.en { grid-column: 1 / -1; }
+      .language.en { margin-top: 48px; }
+      .language h3, .summary { break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="grid topbar-inner">
+      <a class="brand" href="support.html" aria-label="报价簿技术支持首页">报价簿 <span>QuoteLeaf</span></a>
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="#zh">中文</a>
+        <a href="#en">English</a>
+        <a href="index.html">隐私政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid hero" aria-labelledby="page-title">
+      <div class="hero-title">
+        <span class="product-mark">Support · 技术支持</span>
+        <h1 id="page-title">遇到问题？从这里开始。</h1>
+      </div>
+      <div class="hero-meta">
+        <p class="updated">报价簿 QuoteLeaf 官方支持</p>
+        <p>查找购买恢复、PDF 导出、本地数据和常见问题的说明。如果仍未解决，请通过邮件联系我们。</p>
+        <a class="mail-button" href="mailto:joefoo@126.com?subject=QuoteLeaf%20Support">发送支持邮件</a>
+      </div>
+    </section>
+
+    <div class="grid document">
+      <article class="language zh" id="zh" lang="zh-CN">
+        <div class="language-heading">
+          <h2>技术支持</h2>
+          <span>简体中文</span>
+        </div>
+
+        <div class="summary">
+          <strong>联系开发者</strong>
+          <p>开发者：<span class="placeholder">joefoo</span><br>
+            邮箱：<a class="contact" href="mailto:joefoo@126.com?subject=QuoteLeaf%20Support">joefoo@126.com</a><br>
+            支持方式：电子邮件。处理时间会根据问题情况而有所不同。</p>
+        </div>
+
+        <h3>发送邮件前，请先尝试</h3>
+        <ol>
+          <li>确认已安装 App Store 提供的最新版本。</li>
+          <li>完全退出报价簿后重新打开；必要时重新启动设备。</li>
+          <li>检查设备是否有足够的可用存储空间。</li>
+          <li>如果问题涉及购买或恢复，请暂时连接稳定网络。</li>
+          <li>记下问题出现的步骤，以及是否每次都发生。</li>
+        </ol>
+
+        <h3>恢复 Pro 购买</h3>
+        <p>如果你曾经购买过 Pro，请在报价簿中进入“设置”，找到 Pro 区域并点击“恢复购买”。请使用购买时登录的同一 Apple 账户。</p>
+        <ul>
+          <li>恢复购买需要连接 App Store，请检查网络。</li>
+          <li>不要重复购买；优先使用 App 内的“恢复购买”。</li>
+          <li>如果仍无法恢复，请重新启动 App 后再次尝试。</li>
+          <li>需要邮件协助时，可提供购买日期和大致的订单信息，但不要发送 Apple 账户密码、完整支付卡号或银行卡安全码。</li>
+        </ul>
+
+        <h3>无法导出或分享 PDF</h3>
+        <p>请先确认报价具有项目标题、客户名称、至少一条有效明细，并且总价大于 0。草稿可以预览，但正式导出需要完整信息。</p>
+        <ul>
+          <li>检查报价有效期是否早于报价日期。</li>
+          <li>确认设备有足够的临时存储空间。</li>
+          <li>如果某次分享失败，请回到报价详情重新生成 PDF。</li>
+          <li>如果只在某一份报价中出现问题，请说明该报价是否包含特殊字符、大量明细或 Logo。</li>
+        </ul>
+
+        <h3>报价或客户数据丢失</h3>
+        <p>报价簿当前采用本地存储，开发者没有保存你业务资料的服务器，因此无法从开发者后台恢复已经删除的数据。</p>
+        <p>卸载 App、清除设备或删除本地记录前，请导出重要报价 PDF，并确认是否存在可用的设备备份。能否从备份恢复取决于备份时包含的内容和 Apple 的恢复机制。</p>
+
+        <h3>Logo、币种与报价金额</h3>
+        <h4>无法添加或更换 Logo</h4>
+        <p>自定义工作室 Logo 属于 Pro 功能。请先确认 Pro 已解锁，并通过系统照片选择器重新选择图片。报价簿只处理你主动选择的图片。</p>
+        <h4>切换币种后数值没有变化</h4>
+        <p>这是当前版本的设计行为。切换币种只改变货币代码、符号和显示精度，不会联网查询汇率，也不会自动换算报价金额。</p>
+        <h4>风险预留、折扣或税费与预期不同</h4>
+        <p>请按报价页面的计算顺序核对：先计算明细小计，再计算风险预留，然后应用折扣，最后根据折后金额计算税费。金额会按币种精度进行十进制舍入。</p>
+
+        <h3>隐私与安全</h3>
+        <p>报价与客户资料默认保存在本机。只有当你主动通过系统分享功能发送 PDF 时，报价内容才会发送给你选择的接收方或服务。</p>
+        <p>请勿在支持邮件中发送不必要的客户隐私、Apple 账户密码或完整支付信息。你可以先对截图中的敏感内容进行遮盖。</p>
+        <p>详细信息请查看<a href="index.html">报价簿隐私政策</a>。</p>
+
+        <h3>反馈问题或建议</h3>
+        <p>为了提高定位问题的效率，请在邮件中尽量包含：</p>
+        <ul class="checklist">
+          <li>• 设备型号，例如 iPhone 16 Pro；</li>
+          <li>• iOS 版本；</li>
+          <li>• 报价簿版本号，可在 App 设置页查看；</li>
+          <li>• 你执行的操作、预期结果和实际结果；</li>
+          <li>• 必要时附上已遮盖敏感信息的截图。</li>
+        </ul>
+        <p>功能建议也请发送到 <a class="contact" href="mailto:joefoo@126.com?subject=QuoteLeaf%20Feedback">joefoo@126.com</a>。我们会阅读反馈，但不对功能采纳或上线时间作出保证。</p>
+      </article>
+
+      <article class="language en" id="en" lang="en">
+        <div class="language-heading">
+          <h2>Technical Support</h2>
+          <span>English</span>
+        </div>
+
+        <div class="summary">
+          <strong>Contact the developer</strong>
+          <p>Developer: <span class="placeholder">joefoo</span><br>
+            Email: <a class="contact" href="mailto:joefoo@126.com?subject=QuoteLeaf%20Support">joefoo@126.com</a><br>
+            Support is provided by email. Handling time varies depending on the issue.</p>
+        </div>
+
+        <h3>Before Sending an Email</h3>
+        <ol>
+          <li>Install the latest version available on the App Store.</li>
+          <li>Fully quit and reopen QuoteLeaf. Restart your device if necessary.</li>
+          <li>Check that your device has enough available storage.</li>
+          <li>For a purchase or restoration issue, connect to a reliable network.</li>
+          <li>Note the steps that cause the issue and whether it happens every time.</li>
+        </ol>
+
+        <h3>Restore a Pro Purchase</h3>
+        <p>If you previously purchased Pro, open QuoteLeaf settings, find the Pro section, and tap “Restore Purchases.” Use the same Apple Account that made the original purchase.</p>
+        <ul>
+          <li>Restoration requires a connection to the App Store.</li>
+          <li>Use “Restore Purchases” first instead of buying Pro again.</li>
+          <li>If restoration fails, restart the App and try again.</li>
+          <li>If you email us, you may include the purchase date and general order information. Never send your Apple Account password, full payment card number, or card security code.</li>
+        </ul>
+
+        <h3>PDF Export or Sharing Problems</h3>
+        <p>Make sure the quotation has a project title, client name, at least one valid line item, and a total greater than zero. Drafts can be previewed, but formal export requires complete information.</p>
+        <ul>
+          <li>Check that the valid-until date is not earlier than the issue date.</li>
+          <li>Make sure the device has enough temporary storage.</li>
+          <li>If sharing fails, return to the quotation and generate the PDF again.</li>
+          <li>If only one quotation fails, mention whether it contains special characters, many line items, or a logo.</li>
+        </ul>
+
+        <h3>Missing Quotations or Client Records</h3>
+        <p>QuoteLeaf currently stores business information locally. The developer has no server containing your business records and cannot restore deleted information from a developer account or dashboard.</p>
+        <p>Export important PDFs and check for a usable device backup before deleting the App, erasing a device, or removing local records. Backup restoration depends on what the backup contains and Apple’s restoration mechanisms.</p>
+
+        <h3>Logos, Currencies, and Amounts</h3>
+        <h4>Unable to Add or Change a Logo</h4>
+        <p>Custom business logos are a Pro feature. Confirm that Pro is unlocked, then choose the image again through the system photo picker. QuoteLeaf processes only the image you select.</p>
+        <h4>The Value Did Not Change After Switching Currency</h4>
+        <p>This is intentional in the current version. Switching currency changes the currency code, symbol, and display precision only. The App does not fetch exchange rates or convert quotation values automatically.</p>
+        <h4>Contingency, Discount, or Tax Differs From Your Expectation</h4>
+        <p>Check the order shown in the quotation: line-item subtotal, contingency, discount, and then tax on the discounted amount. Amounts are rounded in decimal according to the currency’s precision.</p>
+
+        <h3>Privacy and Security</h3>
+        <p>Quotation and client information is stored on your device by default. Quotation content is sent to another person or service only when you explicitly share a PDF through the system share sheet.</p>
+        <p>Do not include unnecessary client information, Apple Account passwords, or full payment details in support emails. Redact sensitive information from screenshots before sending them.</p>
+        <p>Read the <a href="index.html">QuoteLeaf Privacy Policy</a> for details.</p>
+
+        <h3>Report an Issue or Suggest a Feature</h3>
+        <p>To help us investigate efficiently, include the following when possible:</p>
+        <ul class="checklist">
+          <li>• Device model, such as iPhone 16 Pro;</li>
+          <li>• iOS version;</li>
+          <li>• QuoteLeaf version, available in the App’s settings;</li>
+          <li>• The action you took, the expected result, and the actual result;</li>
+          <li>• Screenshots with sensitive information redacted, if helpful.</li>
+        </ul>
+        <p>Send feature suggestions to <a class="contact" href="mailto:joefoo@126.com?subject=QuoteLeaf%20Feedback">joefoo@126.com</a>. We read feedback, but cannot guarantee that a suggestion will be adopted or provide a release date.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="grid footer-inner">
+      <p>报价簿 QuoteLeaf · 技术支持 / Technical Support<br>开发者 / Developer: <span class="placeholder">joefoo</span></p>
+      <a href="#top">返回顶部 / Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
