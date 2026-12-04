@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="报价簿 QuoteLeaf 的中英文隐私政策，说明本地数据、PDF 分享、照片选择与应用内购买。">
+  <meta name="theme-color" content="#f0fff0">
+  <title>隐私政策 · 报价簿 QuoteLeaf</title>
+  <!-- 发布前请全局替换：【请填写开发者名称】和 your-email@example.com -->
+  <style>
+    :root {
+      /* Primitive tokens */
+      --p-honeydew: oklch(97.5% 0.025 135);
+      --p-sage: oklch(90.5% 0.025 140);
+      --p-charcoal: oklch(32% 0.015 145);
+      --p-charcoal-soft: oklch(43% 0.015 145);
+      --p-leaf: oklch(48% 0.09 145);
+      --p-paper: oklch(99% 0.008 135);
+      /* Semantic tokens */
+      --surface: var(--p-honeydew);
+      --surface-raised: var(--p-paper);
+      --surface-hover: var(--p-sage);
+      --text: var(--p-charcoal);
+      --text-secondary: var(--p-charcoal-soft);
+      --accent: var(--p-leaf);
+      --line: color-mix(in oklch, var(--p-charcoal) 22%, transparent);
+      /* Component tokens */
+      --content-gap: clamp(24px, 3vw, 44px);
+      --page-gutter: clamp(20px, 3vw, 48px);
+      --focus-ring: 3px solid var(--accent);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--surface);
+      color: var(--text);
+      font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:active { opacity: 0.72; }
+    :focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: 2px; }
+    ::selection { background: var(--surface-hover); color: var(--text); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in oklch, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .grid {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--page-gutter);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--content-gap);
+    }
+    .topbar-inner { align-items: center; min-height: 72px; }
+    .brand {
+      grid-column: 1 / span 5;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      width: fit-content;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { font-weight: 500; color: var(--text-secondary); }
+    .language-nav {
+      grid-column: 7 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .language-nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background-color 160ms ease-out;
+    }
+    .language-nav a:hover { background: var(--surface-hover); }
+
+    .hero { padding-block: clamp(56px, 9vw, 128px) clamp(48px, 7vw, 88px); }
+    .hero-title { grid-column: 1 / span 7; }
+    .hero-meta { grid-column: 9 / -1; align-self: end; max-width: 46ch; }
+    .product-mark {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-size: clamp(15px, 1.4vw, 19px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 0;
+      max-width: 12ch;
+      font-size: clamp(40px, 6.2vw, 88px);
+      font-weight: 650;
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+    .updated { margin-bottom: 16px; font-size: 14px; font-weight: 650; }
+    .hero-meta p:last-child { margin-bottom: 0; color: var(--text-secondary); }
+
+    .document { padding-bottom: 96px; }
+    .language { min-width: 0; }
+    .language.zh { grid-column: 1 / span 6; }
+    .language.en { grid-column: 7 / -1; }
+    .language-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--text);
+    }
+    .language-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(26px, 2.4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+    .language-heading span { color: var(--text-secondary); font-size: 13px; }
+    .language h3 {
+      margin: 40px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 19px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .language p, .language li { max-width: 68ch; }
+    .language p { margin-bottom: 16px; }
+    .language ul { margin: 0 0 20px; padding-left: 1.25em; }
+    .language li { margin-bottom: 8px; padding-left: 4px; }
+    .language li::marker { color: var(--accent); }
+    .lead { font-size: 19px; line-height: 1.65; }
+    .summary { margin: 28px 0 8px; padding: 20px 0; border-block: 1px solid var(--line); }
+    .summary strong { display: block; margin-bottom: 8px; }
+    .summary p { margin-bottom: 0; color: var(--text-secondary); }
+    .contact {
+      overflow-wrap: anywhere;
+      font-weight: 650;
+    }
+    .placeholder { background: var(--surface-hover); padding-inline: 3px; }
+
+    .footer { border-top: 1px solid var(--text); padding-block: 28px 48px; }
+    .footer-inner { align-items: start; }
+    .footer p { grid-column: 1 / span 7; margin-bottom: 0; font-size: 14px; color: var(--text-secondary); }
+    .footer a { grid-column: 11 / -1; justify-self: end; min-height: 44px; font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .brand { grid-column: 1 / span 3; }
+      .language-nav { grid-column: 4 / -1; }
+      .hero-title { grid-column: 1 / -1; }
+      .hero-meta { grid-column: 1 / -1; margin-top: 32px; max-width: 62ch; }
+      h1 { max-width: 14ch; }
+      .language.zh, .language.en { grid-column: 1 / -1; }
+      .language.en { margin-top: 72px; }
+      .footer p { grid-column: 1 / span 4; }
+      .footer a { grid-column: 5 / -1; }
+    }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .topbar-inner { min-height: 64px; }
+      .brand { grid-column: 1 / span 3; gap: 6px; font-size: 15px; }
+      .brand span { font-size: 12px; }
+      .language-nav { gap: 0; }
+      .language-nav a { padding-inline: 8px; font-size: 13px; }
+      .hero { padding-top: 48px; }
+      h1 { font-size: 42px; letter-spacing: -0.045em; }
+      .lead { font-size: 17px; }
+      .footer p { grid-column: 1 / -1; }
+      .footer a { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: oklch(25% 0.018 145);
+        --surface-raised: oklch(29% 0.018 145);
+        --surface-hover: oklch(35% 0.035 145);
+        --text: oklch(94% 0.02 135);
+        --text-secondary: oklch(82% 0.025 135);
+        --accent: oklch(78% 0.09 145);
+        --line: color-mix(in oklch, var(--text) 20%, transparent);
+      }
+      .topbar { background: color-mix(in oklch, var(--surface) 94%, transparent); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    @media print {
+      :root { --surface: #fff; --text: #222; --text-secondary: #444; --line: #ccc; }
+      body { font-size: 11pt; }
+      .topbar, .footer a { display: none; }
+      .hero { padding-block: 24px; }
+      h1 { font-size: 34pt; }
+      .language.zh, .language.en { grid-column: 1 / -1; }
+      .language.en { margin-top: 48px; }
+      .language h3, .summary { break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="grid topbar-inner">
+      <a class="brand" href="#top" aria-label="返回页面顶部">报价簿 <span>QuoteLeaf</span></a>
+      <nav class="language-nav" aria-label="语言导航">
+        <a href="#zh">中文</a>
+        <a href="#en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid hero" aria-labelledby="page-title">
+      <div class="hero-title">
+        <span class="product-mark">Privacy Policy · 隐私政策</span>
+        <h1 id="page-title">你的报价，由你掌握。</h1>
+      </div>
+      <div class="hero-meta">
+        <p class="updated">更新与生效日期：2026 年 12 月 4 日</p>
+        <p>报价簿 QuoteLeaf 采用本地优先设计。本政策说明 App 如何处理你输入的资料，以及 Apple 内购和系统分享涉及的数据。</p>
+      </div>
+    </section>
+
+    <div class="grid document">
+      <article class="language zh" id="zh" lang="zh-CN">
+        <div class="language-heading">
+          <h2>隐私政策</h2>
+          <span>简体中文</span>
+        </div>
+
+        <div class="summary">
+          <strong>简要说明</strong>
+          <p>无需注册；报价与客户资料保存在本机；开发者没有业务服务器；App 不接入广告、第三方行为统计或追踪。报价内容只有在你主动分享 PDF 时才会离开 App；内购由 Apple 处理。</p>
+        </div>
+
+        <h3>适用范围与联系方式</h3>
+        <p class="lead">本政策适用于报价簿 QuoteLeaf（以下简称“报价簿”或“本 App”）。开发者为本政策所列资料的处理说明负责。</p>
+        <p>开发者：<span class="placeholder">【请填写开发者名称】</span><br>
+          联系邮箱：<a class="contact" href="mailto:your-email@example.com">your-email@example.com</a></p>
+        <p>如果你对本政策或本 App 的数据处理有疑问，可通过上述邮箱联系我们。</p>
+
+        <h3>你在本 App 中保存的资料</h3>
+        <p>为提供报价计算、客户管理和 PDF 报价单功能，本 App 允许你在设备上保存以下由你主动输入或选择的内容：</p>
+        <ul>
+          <li><strong>工作室资料：</strong>展示名称、联系人、邮箱、电话、网站、地址，以及你主动选择的 Logo。</li>
+          <li><strong>客户资料：</strong>客户名称、公司、联系人、邮箱、电话、地址和内部备注。</li>
+          <li><strong>报价资料：</strong>项目名称、项目说明、收费明细、数量、单价、币种、日期、折扣、税费、预付款、付款与交付说明、备注、状态及修订版本。</li>
+          <li><strong>使用偏好：</strong>默认币种、默认报价参数、语言和界面相关设置。</li>
+        </ul>
+        <p>这些资料用于完成你要求的报价计算、记录管理和文档生成，不用于广告画像或向第三方出售。</p>
+
+        <h3>本地存储与我们的访问权限</h3>
+        <p>上述业务资料默认保存在你的设备本地。开发者没有报价簿账号系统或用于接收这些业务资料的服务器，因此我们无法远程查看、检索或恢复你的报价与客户内容。</p>
+        <p>核心报价功能无需联网即可使用。App 是否包含在设备备份中，取决于 Apple 系统功能、你的设备设置和备份方式。请妥善保留重要报价的 PDF 文件。</p>
+
+        <h3>PDF 导出与主动分享</h3>
+        <p>当你选择预览或导出时，本 App 会在设备上根据报价内容生成 PDF。只有在你主动调用系统分享功能并选择接收方或其他 App 后，相关文件才会被发送给你选择的目标。</p>
+        <p>我们无法控制你已分享文件的后续保存、转发或删除。接收方及分享目标服务的数据处理方式，适用其各自的隐私政策。请在分享前检查报价中的客户与商务信息。</p>
+
+        <h3>应用内购买</h3>
+        <p>报价簿 Pro 的购买和恢复由 Apple App Store 与 StoreKit 处理。Apple 可能根据其隐私政策处理 Apple 账户、交易、设备和支付相关信息。</p>
+        <p>本 App 仅使用完成购买验证和权益解锁所需的交易状态或购买权益信息。我们不会获得你的完整支付卡号、银行卡安全码或 Apple 账户密码。购买记录的保存与退款等事项由 Apple 按其规则处理。</p>
+
+        <h3>照片选择与系统权限</h3>
+        <p>当你为工作室添加 Logo 时，本 App 使用系统照片选择器，仅处理你明确选择的图片。我们不会因为这一功能读取你的整个照片图库。</p>
+        <p>当前版本不主动请求通讯录、定位、相机、麦克风或通知权限。如果未来版本需要新增权限，我们会在使用前说明用途，并同步更新本政策。</p>
+
+        <h3>第三方服务、广告与追踪</h3>
+        <p>当前版本的报价簿不接入第三方广告 SDK、第三方行为分析 SDK、社交追踪工具或开发者自建统计服务器，也不出售或出租你的个人资料。</p>
+        <p>Apple 提供的系统服务可能依据其自身政策处理必要数据。你在系统分享功能中选择的第三方服务不属于报价簿的内置第三方 SDK。</p>
+        <p>本隐私政策网页不主动使用 Cookie、第三方分析脚本或外部字体服务。</p>
+
+        <h3>保存期限与数据删除</h3>
+        <p>你输入的资料会在本机保存，直到你在 App 中修改或删除相应记录，或者删除 App 及其本地数据。你可以直接在 App 中查看、编辑和删除工作室资料、客户及报价。</p>
+        <p>卸载 App、清除设备或未保留可用备份，可能导致本地资料无法恢复。已经导出或分享给其他服务的 PDF，需要你通过相应服务或接收方另行管理。</p>
+
+        <h3>数据安全</h3>
+        <p>本地优先设计减少了业务资料经过开发者服务器的环节。设备密码、系统锁定、系统更新和你对导出文件的管理，也是保护资料的重要因素。</p>
+        <p>没有任何存储或传输方式能够保证绝对安全。请勿在报价中录入完成业务所不必要的高度敏感信息。</p>
+
+        <h3>未成年人</h3>
+        <p>报价簿是面向商务场景的通用工具，不以未成年人为目标用户，也不要求用户提供年龄信息。未成年人如需使用，应在监护人指导下进行，不应输入与客户或自身有关的非必要敏感资料。</p>
+
+        <h3>跨境处理</h3>
+        <p>开发者不通过自有服务器接收或跨境传输你的报价与客户资料。Apple 内购、设备备份或你主动选择的分享服务可能在不同国家或地区处理数据，具体以相应服务的政策和你的设置为准。</p>
+
+        <h3>你的选择与权利</h3>
+        <p>你可以自主决定是否输入客户资料、是否选择 Logo、是否生成或分享 PDF，以及是否购买 Pro。你也可以在 App 中修改或删除本地记录，并通过系统设置管理相关权限。</p>
+        <p>如需就本政策提出问题，或认为某项功能与本政策不一致，请通过本政策所列邮箱联系我们。</p>
+
+        <h3>政策更新</h3>
+        <p>当功能、数据处理方式或适用要求发生变化时，我们可能更新本政策。更新后的版本会在本页面公布，并修改顶部的更新与生效日期。重大变化会在适当位置提供更明显的说明。</p>
+        <p>建议你定期查看本页面。继续使用更新后的 App，应以你已阅读当时适用的政策为前提。</p>
+
+        <h3>联系我们</h3>
+        <p>开发者：<span class="placeholder">【joefoo】</span><br>
+          邮箱：<a class="contact" href="mailto:joefoo@126.com">joefoo@126.com</a></p>
+      </article>
+
+      <article class="language en" id="en" lang="en">
+        <div class="language-heading">
+          <h2>Privacy Policy</h2>
+          <span>English</span>
+        </div>
+
+        <div class="summary">
+          <strong>In brief</strong>
+          <p>No registration is required. Quotes and client records are stored on your device. The developer operates no business server for this content. The App contains no advertising, third-party behavioral analytics, or tracking. Quotation content leaves the App only when you choose to share a PDF; purchases are handled by Apple.</p>
+        </div>
+
+        <h3>Scope and Contact</h3>
+        <p class="lead">This policy applies to QuoteLeaf (the “App”). The developer identified below is responsible for the practices described in this policy.</p>
+        <p>Developer: <span class="placeholder">【joefoo】</span><br>
+          Contact: <a class="contact" href="mailto:joefoo@126@example.com">joefoo@126.com</a></p>
+        <p>If you have a question about this policy or the App’s data practices, contact us using the email address above.</p>
+
+        <h3>Information You Store in the App</h3>
+        <p>To provide quotation calculations, client management, and PDF generation, the App lets you save the following information that you enter or select:</p>
+        <ul>
+          <li><strong>Business profile:</strong> display name, contact person, email, phone number, website, address, and a logo you choose.</li>
+          <li><strong>Client records:</strong> client name, company, contact person, email, phone number, address, and internal notes.</li>
+          <li><strong>Quotations:</strong> project details, line items, quantities, unit prices, currencies, dates, discounts, taxes, deposits, payment and delivery terms, notes, statuses, and revisions.</li>
+          <li><strong>Preferences:</strong> default currency, quotation defaults, language, and interface settings.</li>
+        </ul>
+        <p>This information is used to provide the calculations, record management, and documents you request. It is not used for advertising profiles or sold to third parties.</p>
+
+        <h3>On-Device Storage and Our Access</h3>
+        <p>The business information above is stored locally on your device by default. The developer provides no QuoteLeaf account system or business server that receives this content, so we cannot remotely view, search, or recover your quotations and client records.</p>
+        <p>Core quotation features work without an internet connection. Whether App data is included in a device backup depends on Apple’s system features, your device settings, and your backup method. Keep separate PDF copies of important quotations.</p>
+
+        <h3>PDF Export and Sharing</h3>
+        <p>When you preview or export a quotation, the App generates a PDF on your device. A file is sent to another person or App only after you invoke the system share sheet and choose a destination.</p>
+        <p>We cannot control the subsequent storage, forwarding, or deletion of files you share. Recipients and destination services handle information under their own privacy policies. Review client and business information before sharing.</p>
+
+        <h3>In-App Purchases</h3>
+        <p>Purchases and restoration of QuoteLeaf Pro are handled by the Apple App Store and StoreKit. Apple may process Apple Account, transaction, device, and payment information under its own privacy policy.</p>
+        <p>The App uses only transaction status or entitlement information needed to verify a purchase and unlock Pro. We do not receive your full payment card number, card security code, or Apple Account password. Purchase records and refunds are handled by Apple under its own rules.</p>
+
+        <h3>Photo Selection and Permissions</h3>
+        <p>When you add a business logo, the App uses the system photo picker and processes only the image you explicitly select. This feature does not give us access to your entire photo library.</p>
+        <p>The current version does not proactively request access to contacts, location, camera, microphone, or notifications. If a future version requests an additional permission, we will explain its purpose and update this policy.</p>
+
+        <h3>Third Parties, Advertising, and Tracking</h3>
+        <p>The current App contains no third-party advertising SDKs, third-party behavioral analytics SDKs, social tracking tools, or developer-operated analytics server. We do not sell or rent your personal information.</p>
+        <p>Apple system services may process necessary information under Apple’s own policies. A third-party service you choose through the system share sheet is not an embedded QuoteLeaf SDK.</p>
+        <p>This privacy-policy page does not actively use cookies, third-party analytics scripts, or external font services.</p>
+
+        <h3>Retention and Deletion</h3>
+        <p>Your information remains on your device until you edit or delete the corresponding records in the App, or delete the App and its local data. You can view, edit, and delete business, client, and quotation records directly in the App.</p>
+        <p>Deleting the App, erasing a device, or losing an available backup may make local information unrecoverable. PDFs already exported or shared must be managed separately through the relevant service or recipient.</p>
+
+        <h3>Data Security</h3>
+        <p>On-device storage reduces the need for business information to pass through a developer server. Your device passcode, system lock, software updates, and handling of exported files also help protect your information.</p>
+        <p>No storage or transmission method is absolutely secure. Do not enter highly sensitive information that is unnecessary for your quotation.</p>
+
+        <h3>Children</h3>
+        <p>QuoteLeaf is a general business tool and is not directed at children. The App does not request age information. Minors should use it under appropriate guidance and should not enter unnecessary sensitive information about themselves or clients.</p>
+
+        <h3>International Processing</h3>
+        <p>The developer does not receive or transfer your quotation and client content through its own server. Apple purchases, device backups, or services you choose for sharing may process information in different countries or regions under their own policies and your settings.</p>
+
+        <h3>Your Choices and Rights</h3>
+        <p>You decide whether to enter client information, select a logo, generate or share a PDF, and purchase Pro. You can edit or delete local records in the App and manage relevant permissions in system settings.</p>
+        <p>Contact us if you have a question about this policy or believe a feature behaves inconsistently with it.</p>
+
+        <h3>Changes to This Policy</h3>
+        <p>We may update this policy when features, data practices, or applicable requirements change. The revised version will be posted on this page with an updated effective date. Material changes will be highlighted where appropriate.</p>
+        <p>Please review this page periodically and refer to the policy applicable to the version you use.</p>
+
+        <h3>Contact Us</h3>
+        <p>Developer: <span class="placeholder">【请填写开发者名称】</span><br>
+          Email: <a class="contact" href="mailto:your-email@example.com">your-email@example.com</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="grid footer-inner">
+      <p>报价簿 QuoteLeaf · 隐私政策 / Privacy Policy<br>更新与生效日期 / Effective: 2026-12-04</p>
+      <a href="#top">返回顶部 / Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
